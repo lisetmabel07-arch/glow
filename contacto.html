@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW Makeup - Contacto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        background-color: #C9B59F; 
+        color: #3D231D; 
+        padding: 25px; 
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    nav { 
+        background-color: #5C1D24; 
+        padding: 12px 20px; 
+        border-radius: 30px; 
+        margin-bottom: 24px; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    nav a { 
+        color: #F7F3EE; 
+        font-weight: 600; 
+        font-size: 13px;
+        text-decoration: none; 
+        padding: 7px 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+        background-color: #EFE4D6;
+        color: #5C1D24;
+        border-color: #EFE4D6;
+    }
+
+    section { 
+        background-color: #EFE4D6; 
+        padding: 28px; 
+        border-radius: 24px; 
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2, h3 { 
+        font-family: 'Cinzel', serif;
+        color: #5C1D24; 
+        margin-top: 0;
+    }
+
+    h2 { font-size: 1.7rem; }
+    h3 { font-size: 1.3rem; }
+
+    input, textarea { 
+        padding: 10px 14px; 
+        margin-bottom: 14px; 
+        width: 100%;
+        max-width: 340px; 
+        background-color: #DFD3C3;
+        color: #3D231D;
+        border: 1px solid rgba(92, 29, 36, 0.15); 
+        border-radius: 14px; 
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #5C1D24;
+        background-color: #F7F3EE;
+    }
+
+    button { 
+        background-color: #5C1D24; 
+        color: #F7F3EE; 
+        border: none; 
+        padding: 10px 22px; 
+        border-radius: 20px; 
+        cursor: pointer; 
+        font-weight: 600; 
+        font-size: 14px;
+        font-family: inherit;
+        transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+        background-color: #3D231D;
+        color: #EFE4D6;
+        transform: translateY(-2px);
+    }
+
+    #estadoEnvio {
+        margin-top: 12px;
+        font-weight: 600;
+        color: #5C1D24;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html">🛒 Carrito</a>
+</nav>
+
+<section>
+    <h2>Contacto</h2>
+    <p>Correo: mex.makeup.glow@gmail.com</p>
+    <p>Teléfono: 55 1234 5678</p>
+    <p>Redes sociales: Instagram (@glowmakeup.mx) | TikTok (@glowmakeup.mx)</p>
+
+    <hr>
+
+    <h3>Envía tus dudas, comentarios o recibe promociones de GLOW</h3>
+    <p>Déjanos tus datos y mensaje para recibir ofertas y resolver tus dudas:</p>
+
+    <form id="formContacto" action="https://formspree.io/f/TU_ENDPOINT_AQUI" method="POST">
+        <input type="hidden" name="_replyto" id="campoReplyTo">
+        <input type="hidden" name="correo_receptor" value="mex.makeup.glow@gmail.com">
+
+        <label for="nombre">Nombre:</label><br>
+        <input type="text" id="nombre" name="nombre" required><br>
+
+        <label for="correo">Correo:</label><br>
+        <input type="email" id="correo" name="email" required><br>
+
+        <label for="telefono">Número de teléfono:</label><br>
+        <input type="tel" id="telefono" name="telefono" required><br>
+
+        <label for="mensaje">Duda o comentario:</label><br>
+        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe tu duda o comentario..." required></textarea><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <p id="estadoEnvio"></p>
+</section>
+
+<script>
+    var formContacto = document.getElementById("formContacto");
+    var estadoEnvio = document.getElementById("estadoEnvio");
+    var correoDestino = "mex.makeup.glow@gmail.com";
+
+    formContacto.addEventListener("submit", function(evento) {
+        evento.preventDefault();
+
+        var nombre = document.getElementById("nombre").value.trim();
+        var correo = document.getElementById("correo").value.trim();
+        document.getElementById("campoReplyTo").value = correo;
+
+        if (formContacto.action.indexOf("TU_ENDPOINT_AQUI") !== -1) {
+            estadoEnvio.innerText = "¡Gracias " + nombre + "! Datos listos para " + correoDestino + " (reemplaza TU_ENDPOINT_AQUI por tu enlace de Formspree para enviarlo en vivo).";
+            alert("¡Gracias " + nombre + "! Te registraste para recibir promociones.");
+            formContacto.reset();
+            return;
+        }
+
+        fetch(formContacto.action, {
+            method: "POST",
+            body: new FormData(formContacto),
+            headers: { "Accept": "application/json" }
+        }).then(function(respuesta) {
+            if (respuesta.ok) {
+                estadoEnvio.innerText = "¡Gracias " + nombre + "! Tu mensaje fue enviado a " + correoDestino + ".";
+                alert("¡Gracias " + nombre + "! Te registraste para recibir promociones.");
+                formContacto.reset();
+            } else {
+                estadoEnvio.innerText = "Hubo un problema al enviar el formulario. Revisa el endpoint de Formspree.";
+            }
+        }).catch(function() {
+            estadoEnvio.innerText = "Error de conexión al enviar el formulario.";
+        });
+    });
+</script>
+
+</body>
+</html>
