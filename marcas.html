@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GLOW Makeup - Nuestras Marcas</title>
+ <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    body { 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        background-color: #C9B59F; 
+        color: #3D231D; 
+        padding: 25px; 
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    nav { 
+        background-color: #5C1D24; 
+        padding: 12px 20px; 
+        border-radius: 30px; 
+        margin-bottom: 24px; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    nav a { 
+        color: #F7F3EE; 
+        font-weight: 600; 
+        font-size: 13px;
+        text-decoration: none; 
+        padding: 7px 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+        background-color: #EFE4D6;
+        color: #5C1D24;
+        border-color: #EFE4D6;
+    }
+
+    .marca-card { 
+        background-color: #EFE4D6; 
+        padding: 28px; 
+        border-radius: 24px; 
+        margin-bottom: 24px; 
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h1, h2 { 
+        font-family: 'Cinzel', serif;
+        color: #5C1D24; 
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-top: 0;
+    }
+
+    h2 { 
+        margin-top: 0; 
+        font-size: 1.7rem;
+    }
+
+    .btn-volver {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 8px 18px;
+        background-color: #5C1D24;
+        color: #F7F3EE;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        border-radius: 20px;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-volver:hover {
+        background-color: #3D231D;
+        color: #EFE4D6;
+    }
+
+    .video-seccion {
+        background-color: #EFE4D6;
+        padding: 24px;
+        border-radius: 24px;
+        margin-bottom: 24px;
+        max-width: 680px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .video-box-alternativo {
+        background-color: #DFD3C3;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .video-box-alternativo img {
+        width: 100%;
+        max-width: 480px;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html">🛒 Carrito (<span id="num">0</span>)</a>
+</nav>
+
+<h1>Marcas Colaboradoras</h1>
+<p>Trabajamos en alianza con las mejores líneas de cuidado de piel y belleza:</p>
+
+<!-- 1. Beauty Creations -->
+<div class="marca-card" id="beauty-creations">
+    <h2>Beauty Creations</h2>
+    <p><b>Especialidad:</b> Paletas de sombras de alta pigmentación y cosméticos en tendencia.</p>
+    <p>Fórmulas ideales para crear looks creativos y juveniles a precios accesibles.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<!-- 2. Clinique -->
+<div class="marca-card" id="clinique">
+    <h2>Clinique</h2>
+    <p><b>Especialidad:</b> Cuidado de la piel, bases y labiales dermatológicamente probados.</p>
+    <p>Perfecto para pieles sensibles que buscan acabados naturales e hidratantes.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<!-- 3. Pink Up -->
+<div class="marca-card" id="pink-up">
+    <h2>Pink Up</h2>
+    <p><b>Especialidad:</b> Maquillaje duradero, fijadores y polvos traslúcidos.</p>
+    <p>Diseñado para resistir todo el día manteniendo un acabado profesional.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<!-- 4. Yuya -->
+<div class="marca-card" id="yuya">
+    <h2>Yuya</h2>
+    <p><b>Especialidad:</b> Esmaltes, labiales mate y cosmética cruelty-free.</p>
+    <p>Línea mexicana con diseños únicos, extractos naturales y tonos vibrantes.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<!-- 5. Bissú -->
+<div class="marca-card" id="bissu">
+    <h2>Bissú</h2>
+    <p><b>Especialidad:</b> Rubores, cuartetos de sombras y delineadores icónicos.</p>
+    <p>Marca 100% mexicana que celebra la diversidad de tonos de piel con excelente calidad.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<!-- 6. Rare Beauty -->
+<div class="marca-card" id="rare-beauty">
+    <h2>Rare Beauty</h2>
+    <p><b>Especialidad:</b> Rubores líquidos, iluminadores y productos ligeros.</p>
+    <p>Fórmulas modulables que realzan la belleza natural sin recargar la piel.</p>
+    <a href="productos.html" class="btn-volver">← Ver productos en el catálogo</a>
+</div>
+
+<section class="video-seccion" id="video-marca">
+    <h2>Video Destacado</h2>
+    <p><strong>Dove | 20 años de Belleza Real</strong> — Canal: Dove Argentina.</p>
+    <div class="video-box-alternativo">
+        <img src="https://i.ytimg.com/vi/KH9-wxEAJ5s/hqdefault.jpg" alt="Dove | 20 años de Belleza Real">
+        <p>El reproductor embebido está bloqueado en este entorno. Ábrelo directamente en YouTube:</p>
+        <a href="http://www.youtube.com/watch?v=KH9-wxEAJ5s" target="_blank" rel="noopener noreferrer" class="btn-volver">▶ Ver en YouTube</a>
+    </div>
+</section>
+
+</body>
+</html>

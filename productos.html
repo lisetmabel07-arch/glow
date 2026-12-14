@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GLOW Makeup - Productos</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #C9B59F;
+        color: #3D231D;
+        padding: 25px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    nav {
+        background-color: #5C1D24;
+        padding: 12px 20px;
+        border-radius: 30px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    nav a {
+        color: #F7F3EE;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+        background-color: #EFE4D6;
+        color: #5C1D24;
+        border-color: #EFE4D6;
+    }
+
+    section {
+        background-color: #EFE4D6;
+        padding: 28px;
+        border-radius: 24px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+        font-family: 'Cinzel', serif;
+        color: #5C1D24;
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 1.7rem;
+    }
+
+    .buscador-contenedor {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    #inputBuscador {
+        width: 100%;
+        max-width: 400px;
+        padding: 12px 20px;
+        background-color: #DFD3C3;
+        color: #3D231D;
+        border: 1px solid rgba(92, 29, 36, 0.2);
+        border-radius: 25px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    #inputBuscador:focus {
+        background-color: #F7F3EE;
+        border-color: #5C1D24;
+        box-shadow: 0 4px 12px rgba(92, 29, 36, 0.15);
+    }
+
+    .resultados-busqueda {
+        margin-bottom: 20px;
+    }
+
+    .resultados-titulo {
+        font-family: 'Cinzel', serif;
+        color: #5C1D24;
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+
+    .productos {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .productos div {
+        background-color: #DFD3C3;
+        border-radius: 18px;
+        padding: 14px;
+        text-align: center;
+        flex: 1;
+        min-width: 180px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #listaResultados > div {
+        flex: 0 1 210px;
+        max-width: 240px;
+    }
+
+    .productos div:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(92, 29, 36, 0.12);
+    }
+
+    .productos img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .ver-mas {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 14px;
+        background-color: #5C1D24;
+        color: #F7F3EE;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ver-mas:hover {
+        background-color: #3D231D;
+        color: #EFE4D6;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html">🛒 Carrito</a>
+</nav>
+
+<section>
+    <h2>Nuestros productos</h2>
+
+    <div class="buscador-contenedor">
+        <input type="text" id="inputBuscador" placeholder="Buscar producto..." onkeyup="filtrarProductos()">
+    </div>
+
+    <div id="resultadosBusqueda" class="resultados-busqueda" style="display: none;">
+        <div class="resultados-titulo">Resultados encontrados:</div>
+        <div id="listaResultados" class="productos"></div>
+    </div>
+
+    <div class="productos" id="categoriasOriginales">
+        <div>
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400" alt="Labiales">
+            <h3>Labiales</h3>
+            <p>desde $189</p>
+            <a class="ver-mas" href="labiales.html">Ver labiales</a>
+        </div>
+        <div>
+            <img src="https://www.sephora.com.mx/on/demandware.static/-/Sites-masterCatalog_Sephora/es_MX/dwcaad8888/images/hi-res/boletos/Fer%20Ruelas/CHARLOTTE%20TILBURY/5056446660747_3.jpg" alt="Rostro">
+            <h3>Rostro</h3>
+            <p>desde $159</p>
+            <a class="ver-mas" href="rostro.html">Ver rostro</a>
+        </div>
+        <div>
+            <img src="https://beautycreationscosmetics.com.mx/cdn/shop/files/NUDE_2.png?v=1755121510" alt="Sombras">
+            <h3>Paletas</h3>
+            <p>desde $159</p>
+            <a class="ver-mas" href="paletas.html">Ver sombras</a>
+        </div>
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsM6lf0r-jr-cDXRxvePNfC-y10FVu5_Xev4ee0HsIYg&s=10" alt="Skincare">
+            <h3>Skincare</h3>
+            <p>desde $200</p>
+            <a class="ver-mas" href="skincare.html">Ver skincare</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    var todosLosProductos = [
+        { nombre: "Labial rojo", descripcion: "Acabado aterciopelado", precio: "$500", img: "https://tumaquillajemexico.com/cdn/shop/files/ELFGlowReviverSlipstickMostrador-TuMaquillaje.png?v=1768346723&width=1200", enlace: "labiales.html" },
+        { nombre: "Gloss Brillo Natural", descripcion: "Hidratante sin pegajosidad", precio: "$449", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDzaC2CzOM4UYObmaUCuRHXsNrnhTZd1sFIZLoyV0koRBBLuHCjnUfWvY&s=10", enlace: "labiales.html" },
+        { nombre: "Delineador Café", descripcion: "Trazo suave y preciso", precio: "$329", img: "https://bissu.com/media/catalog/product/3/0/3027076_1.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700", enlace: "labiales.html" },
+        { nombre: "Labial rosa", descripcion: "Acabado brilloso", precio: "$600", img: "https://cdn.notinoimg.com/detail_main_lq/clinique/20714004507_09/almost-lipstick___250320.jpg", enlace: "labiales.html" },
+        { nombre: "Delineador rojo", descripcion: "Trazo preciso", precio: "$359", img: "https://i0.wp.com/kishabeauty.com/wp-content/uploads/2024/05/PINK-UP-LIP-LINER-26-TINTO2.jpg?fit=600%2C600&ssl=1", enlace: "labiales.html" },
+        { nombre: "Rubor Líquido", descripcion: "Tono durazno y rosa", precio: "$600", img: "https://www.abeautyedit.com/wp-content/uploads/2023/11/rare-beauty-soft-pinch-blush-in-the-shade-happy.jpg", enlace: "rostro.html" },
+        { nombre: "Base Ligera", descripcion: "Cobertura modulable", precio: "$400", img: "https://dlqbelleza.com.ec/wp-content/uploads/2022/07/dlqbeautycreationsbaseliquida-600x803.jpg", enlace: "rostro.html" },
+        { nombre: "Polvo Translúcido", descripcion: "Controla el brillo", precio: "$549", img: "https://dcdn-us.mitiendanube.com/stores/003/013/682/products/imagen_2023-11-03_144232324-6c5df7cab23433ed6516990441532111-1024-1024.png", enlace: "rostro.html" },
+        { nombre: "Paleta island girl", descripcion: "tonos cálidos mate y satinados", precio: "$799", img: "https://tse1.mm.bing.net/th/id/OIP.XoJym1g0YAYsX9Svn76lIgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", enlace: "paletas.html" },
+        { nombre: "paleta para Cejas", descripcion: "Fijación todo el día", precio: "$499", img: "https://th.bing.com/th/id/OIP.u85gaDyrfyF0wsf103sQ1QHaGJ?w=197&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3", enlace: "paletas.html" },
+        { nombre: "Serum Hidratante", descripcion: "Para todo tipo de piel", precio: "$429", img: "https://tse1.mm.bing.net/th/id/OIP.Bm1MqLshmP8jWPwQVSECqQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", enlace: "skincare.html" },
+        { nombre: "Tonico Facial", descripcion: "Textura ligera de rápida absorción", precio: "$350", img: "https://crcosmetica.com/cdn/shop/files/toner.webp?v=1751289864&width=416", enlace: "skincare.html" }
+    ];
+
+    function filtrarProductos() {
+        var input = document.getElementById("inputBuscador");
+        if (!input) return;
+
+        var textoBuscado = input.value.toLowerCase().trim();
+        var tarjetas = document.querySelectorAll("#categoriasOriginales > div");
+        var contenedorResultados = document.getElementById("resultadosBusqueda");
+        var listaResultados = document.getElementById("listaResultados");
+
+        tarjetas.forEach(function(tarjeta) {
+            var textoTarjeta = tarjeta.innerText.toLowerCase();
+            if (textoTarjeta.includes(textoBuscado)) {
+                tarjeta.style.display = "";
+            } else {
+                tarjeta.style.display = "none";
+            }
+        });
+
+        if (!contenedorResultados || !listaResultados) return;
+
+        if (textoBuscado === "") {
+            contenedorResultados.style.display = "none";
+            listaResultados.innerHTML = "";
+            return;
+        }
+
+        var coincidencias = todosLosProductos.filter(function(prod) {
+            var textoProd = (prod.nombre + " " + prod.descripcion + " " + prod.precio).toLowerCase();
+            return textoProd.includes(textoBuscado);
+        });
+
+        listaResultados.innerHTML = "";
+        contenedorResultados.style.display = "block";
+
+        if (coincidencias.length === 0) {
+            listaResultados.innerHTML = "<p>No se encontraron productos que coincidan con \"" + input.value + "\".</p>";
+            return;
+        }
+
+        coincidencias.forEach(function(prod) {
+            var tarjetaProd = document.createElement("div");
+            tarjetaProd.innerHTML =
+                "<img src=\"" + prod.img + "\" alt=\"" + prod.nombre + "\">" +
+                "<h3>" + prod.nombre + "</h3>" +
+                "<p>" + prod.descripcion + " · " + prod.precio + "</p>" +
+                "<a class=\"ver-mas\" href=\"" + prod.enlace + "\">Ver producto</a>";
+            listaResultados.appendChild(tarjetaProd);
+        });
+    }
+</script>
+
+</body>
+</html>
